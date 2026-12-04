@@ -424,7 +424,7 @@
                         </div>
                         <div class="profile-info">
                             <h1>武亚强 (Adam Wu)</h1>
-                            <p class="profile-contact"><strong>邮箱：</strong> <a href="mailto:wuyqe@lenovo.com" aria-label="发送邮件至武亚强的联想邮箱">wuyqe@lenovo.com</a></p>
+                            <p class="profile-contact"><strong>邮箱：</strong> <a id="email-zh" href="#" aria-label="发送邮件至武亚强的联想邮箱">联系我</a></p>
                             <p class="profile-contact"><strong>谷歌学术：</strong> <a href="https://scholar.google.com/citations?hl=en&user=vlsW3iwAAAAJ" target="_blank" rel="noopener">Google Scholar</a></p>
                             <p class="profile-contact"><strong>领英：</strong> <a href="https://www.linkedin.com/in/wuadam/" target="_blank" rel="noopener" aria-label="Adam Wu 在 LinkedIn 上">LinkedIn</a></p>
                         </div>
@@ -545,7 +545,7 @@
                         </div>
                         <div class="profile-info">
                             <h1>Adam Wu (武亚强)</h1>
-                            <p class="profile-contact"><strong>Email:</strong> <a href="mailto:wuyqe@lenovo.com" aria-label="Email Adam Wu at Lenovo">wuyqe@lenovo.com</a></p>
+                            <p class="profile-contact"><strong>Email:</strong> <a id="email-en" href="#" aria-label="Email Adam Wu at Lenovo">Contact me</a></p>
                             <p class="profile-contact"><strong>Google Scholar:</strong> <a href="https://scholar.google.com/citations?hl=en&user=vlsW3iwAAAAJ" target="_blank" rel="noopener">Google Scholar</a></p>
                             <p class="profile-contact"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/wuadam/" target="_blank" rel="noopener" aria-label="Adam Wu on LinkedIn">LinkedIn</a></p>
                         </div>
@@ -1123,6 +1123,8 @@
             <p aria-label="版权信息 / Copyright notice">
                 <span>Copyright &copy; Adam Wu (武亚强)</span>
                 <span style="margin: 0 8px;">|</span>
+                <span id="visitor-count" aria-live="polite">访问统计：<span id="busuanzi_value_site_pv">--</span> 次访问 / <span id="busuanzi_value_site_uv">--</span> 位访客</span>
+                <span style="margin: 0 8px;">|</span>
                 <span>LinkedIn: <a href="https://www.linkedin.com/in/wuadam/" target="_blank" rel="noopener" aria-label="Adam Wu 在 LinkedIn 上">wadam / LinkedIn</a></span>
                 <span style="margin: 0 8px;">|</span>
                 <span>Google Scholar: <a href="https://scholar.google.com/citations?hl=en&user=vlsW3iwAAAAJ" target="_blank" rel="noopener" aria-label="Adam Wu 的 Google Scholar 主页">Google Scholar</a></span>
@@ -1130,8 +1132,17 @@
         </div>
     </footer>
 
+    <!-- Busuanzi provides privacy-friendly aggregate page views and unique visitors; raw IPs are not displayed. -->
+    <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
     <script>
         (function() {
+            var emailUser = 'wuyqe';
+            var emailDomain = 'lenovo.com';
+            ['email-zh', 'email-en'].forEach(function(id) {
+                var link = document.getElementById(id);
+                if (!link) return;
+                link.href = 'mailto:' + emailUser + '@' + emailDomain;
+            });
             var btnZh = document.getElementById('btn-zh');
             var btnEn = document.getElementById('btn-en');
             var navItems = document.querySelectorAll('.nav-item[data-zh][data-en]');
